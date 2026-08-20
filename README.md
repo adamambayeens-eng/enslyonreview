@@ -1,10 +1,3 @@
----
-
-editor_options: 
-  markdown: 
-    wrap: 72
----
-
 # ENSLyonReview — LaTeX class for the ENS de Lyon M2 Biosciences bibliographic review
 
 **Version 1.0** \| **License: LPPL 1.3c** \| **Author: Adama Mbaye**
