@@ -2,7 +2,7 @@
 
 **Version 1.0** \| **License: LPPL 1.3c** \| **Author: Adama Mbaye**
 
-A LaTeX2e class for the "Analyse bibliographique" review of the M2 Biosciences Master (Biosciences / MSC-Santé) at ENS de Lyon, in the Current Opinion journal format. Sibling package to [`enslyonstage`](https://ctan.org/pkg/enslyonstage) (M1/M2 internship reports).
+A LaTeX2e class for the "Analyse bibliographique" review of the M2 Biosciences Master at ENS de Lyon (tracks: Biosciences, Biosciences-Santé, Biosciences et modélisation des systèmes complexes), in the Current Opinion journal format. Sibling package to [`enslyonstage`](https://ctan.org/pkg/enslyonstage) (M1/M2 internship reports).
 
 It reproduces, in LaTeX, the reference LibreOffice template `review_M2.ott` supplied by F. Roudier (UE coordinator): title block, two-column body, running header/footer, figure/table/box, and an annotated reference list.
 
@@ -14,9 +14,11 @@ See `enslyonreview.pdf` (the full user guide — compiled from `enslyonreview.te
 \documentclass{enslyonreview}                % official theme (default)
 \documentclass[blue]{enslyonreview}          % named colour theme
 \documentclass[palatino]{enslyonreview}      % Palatino instead of newtx (Times)
+\documentclass[xcharter]{enslyonreview}      % Charter instead of newtx (Times)
+\documentclass[stix]{enslyonreview}          % STIX Two instead of newtx (Times)
 ```
 
-Start from `enslyonreview-gabarit.tex`. See `enslyonreview-exemple.tex` for a fully worked example exercising every feature (figure, table, box, list, annotated references). It reproduces, in full and verbatim (text, figures, table, all 50 references), "Antiviral restriction factors in immunity and disease" by Erika Larrahondo Rodríguez (M2 Review, Dec 2024) — the finished-document example F. Roudier already circulates alongside `review_M2.ott` — so the class can be checked page-for-page against a real, previously produced review. Authorship stays attributed to her in the title block; check with her/F. Roudier before redistributing this particular example further, since it is someone else's academic work, not placeholder text.
+Start from `enslyonreview-gabarit.tex`. See `enslyonreview-exemple.tex` for a fully worked example exercising every feature (figure, table, box, list, annotated references). It reproduces, in full and verbatim (text, figures, table, all 50 references), "Antiviral restriction factors in immunity and disease" by Erika Larrahondo Rodríguez (M2 Review, Dec 2024) — the finished-document example F. Roudier already circulates alongside `review_M2.ott` — so the class can be checked page-for-page against a real, previously produced review. Authorship stays attributed to her in the title block; she has agreed to her work being distributed as this package's worked example.
 
 ## Compilation
 

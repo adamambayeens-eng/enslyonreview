@@ -53,6 +53,34 @@
 %  explained in enslyonreview.pdf.
 % ═══════════════════════════════════════════════════════════════════════════
 
+% ═══════════════════════════════════════════════════════════════════════════
+%  UE "ANALYSE BIBLIOGRAPHIQUE" — OFFICIAL GUIDELINES  (keep these comments
+%  during writing; source: F. Roudier's "Guidelines for the bibliographic
+%  analysis course", 2025–2026 cohort — confirm with him that the numbers
+%  below still hold for your own year before submitting)
+% ═══════════════════════════════════════════════════════════════════════════
+%  SUBJECT
+%    ✓ Connected to your internship's research topic, but with a LARGER
+%      scope (not redundant with your internship report's introduction)
+%    ✓ A field broad enough for a significant bibliographic analysis
+%    ✓ Recent scientific advances; not covered by a recently published review
+%    ✓ Compatible with the publication standards of review articles such as
+%      Current Opinion (which is exactly what this class reproduces)
+%    ✓ Proposed with your internship supervisor, then validated by F. Roudier
+%
+%  LENGTH & DISPLAY ITEMS
+%    30-50 references · ~25 000 characters · 3-5 figures/tables
+%    → "Specific guidelines to format the review, the artwork and the
+%      references" are announced as being communicated separately/later
+%      each year — review_M2.ott and this class follow the format of an
+%      already-approved review (see enslyonreview-exemple.tex) in the
+%      absence of a more detailed written spec
+%
+%  SUBMISSION
+%    PDF, submitted on the Portal — check the CURRENT year's exact deadline
+%    with F. Roudier
+% ═══════════════════════════════════════════════════════════════════════════
+
 % ── COLOUR THEME ─────────────────────────────────────────────────────────
 % This is the very first command a LaTeX document needs: \documentclass
 % tells LaTeX which class (i.e. which set of formatting rules) to use — here,
@@ -70,8 +98,10 @@
 %   gold · brown · lime · forest · cyan
 \documentclass{enslyonreview}
 % \documentclass[blue]{enslyonreview}       % ← uncomment to try another theme
-% \documentclass[palatino]{enslyonreview}   % ← Palatino font instead of Times (newtx)
-% Both options can be combined: \documentclass[blue, palatino]{enslyonreview}
+% \documentclass[palatino]{enslyonreview}   % ← Palatino instead of Times (newtx)
+% \documentclass[xcharter]{enslyonreview}   % ← Charter instead of Times (newtx)
+% \documentclass[stix]{enslyonreview}       % ← STIX Two instead of Times (newtx)
+% A theme and a font option can be combined: \documentclass[blue, stix]{enslyonreview}
 
 % ── BIBLIOGRAPHY ────────────────────────────────────────────────────────────
 % This tells LaTeX which file holds your references. It uses biblatex with
@@ -108,7 +138,7 @@
 % ── AUTHOR ──────────────────────────────────────────────────────────────
 % \textsc{} renders text in SMALL CAPITALS — used here on the surname
 % (same convention as enslyonstage). It works identically with the default
-% font and with the [palatino] option above.
+% font and with any of the [palatino]/[xcharter]/[stix] options above.
 \reviewauthor{First name \textsc{Surname}}
 % Short form (usually just the surname), shown in the running header next
 % to the short title.

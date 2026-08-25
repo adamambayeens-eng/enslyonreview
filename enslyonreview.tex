@@ -89,7 +89,7 @@
 \usepackage{changepage}
 
 \newtcolorbox{demoinner}[1][]{
-  enhanced, sidebyside, sidebyside align=top seam,
+  enhanced, sidebyside, sidebyside align=center seam,
   lefthand width=\dimexpr3\linewidth/5-3mm\relax,
   sidebyside gap=3mm,
   colback=darkbg, colbacklower=resultbg, colframe=ENSorange!80,
@@ -129,6 +129,11 @@
   \noindent\colorbox{ENSorange}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{white} #1}}\par}
 % Lien (rendu de \crefcolor/\Crefcolor — coloré ET gras)
 \newcommand{\simlinkbold}[1]{\textbf{\textcolor{ENSorange}{#1}}}
+
+% Rendu du texte dans une vraie police (texte seul, pas les maths — évite
+% de charger plusieurs packages de maths concurrents dans le même
+% document, ce qui casserait les symboles) — \infont{code NFSS}{texte}
+\newcommand{\infont}[2]{{\fontfamily{#1}\selectfont #2}}
 
 % Nuancier de thème : pastille de couleur + nom — \sw{RRGGBB}{nom}
 \newcommand{\sw}[2]{%
@@ -260,6 +265,33 @@ tapé à la main).
 \end{tabular}
 \end{center}
 
+\subsection{Exigences de l'UE}
+
+D'après les consignes officielles de F.~Roudier (cohorte 2025–2026) :
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Critère} & \textbf{Valeur} \\
+\midrule
+Références & 30 à 50 \\
+Longueur & \textasciitilde 25\,000 caractères \\
+Figures/tableaux & 3 à 5 \\
+Sujet & lié à votre stage, mais plus large ; non redondant \\
+ & avec l'introduction du rapport de stage \\
+Format & compatible \emph{Current Opinion} (ce que reproduit la classe) \\
+Rendu & PDF, déposé sur le Portail \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{attention}
+Chiffres de la cohorte \textbf{2025--2026}, susceptibles de changer d'une
+année sur l'autre (notamment les dates de rendu) — vérifiez-les auprès de
+F.~Roudier pour votre propre promotion avant de rendre votre revue.
+\end{attention}
+
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Démarrage rapide}
 \label{sec:quickstart}
@@ -287,14 +319,20 @@ Point de départ concret — le squelette minimal d'un document
 \begin{lstlisting}[style=latexcode]
 \documentclass{enslyonreview}
 
+
 \reviewtitle{Votre titre}
 \reviewshorttitle{Titre court}
+
 \reviewauthor{Prénom \textsc{Nom}}
 \reviewauthorshort{Nom}
+
 \reviewaffiliation{Master BioSciences, Département de Biologie, École Normale 
 	Supérieure de Lyon.}
+	
 \reviewdate{2027-01-15}
+
 \reviewkeywords{mot-clé1, mot-clé2, mot-clé3}
+
 \reviewabstract{Votre résumé, en un seul paragraphe.}
 
 \addbibresource{references.bib}
@@ -343,17 +381,17 @@ il n'apparaît jamais dans ce bandeau, seulement dans l'en-tête de chaque page.
 
 \begin{demo}
 \begin{lstlisting}[style=latexcode]
-\reviewauthor{Erika \textsc{Larrahondo
-  Rodriguez}}
+\reviewauthor{Erika \textsc{Larrahondo Rodriguez}}
 \reviewaffiliation{Master Biosciences,
-  Departement de Biologie, Ecole
-  Normale Superieure de Lyon.}
+  Departement de Biologie,
+  \'Ecole Normale Superieure de Lyon.}
 \reviewdate{Dec 2024}
 \end{lstlisting}
 \tcblower
 \simmeta{\textbf{\large Erika \textsc{Larrahondo Rodríguez}}\\[2pt]
 \textit{Master Biosciences, Département de Biologie, École Normale
 Supérieure de Lyon.}\\[2pt] Dec 2024}
+\vspace{1em}
 {\footnotesize\itshape \texttt{\textbackslash textsc\{\}} met le nom de
 famille en petites capitales (convention reprise d'\texttt{enslyonstage}).
 La date réapparaît aussi, seule, dans le pied de page de chaque page.}
@@ -401,7 +439,7 @@ de \texttt{enslyonreview-exemple.tex} :
   thème \texttt{orange} (défaut).}
 \end{center}
 
-\newpage
+%\newpage
 
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Thèmes et police}
@@ -454,29 +492,60 @@ Pour une remise officielle, gardez le thème \texttt{orange} par défaut —
 c'est celui qui correspond à la charte du \texttt{.ott}.
 \end{astuce}
 
-\subsection{Police — option \texttt{[palatino]}}
+\subsection{Police — options \texttt{[palatino]}, \texttt{[xcharter]}, \texttt{[stix]}}
 
 Par défaut, le corps du texte utilise \texttt{newtx} (métriques Times New
-Roman, fidèles au \texttt{.ott}). L'option \texttt{palatino} bascule tout
-le document (texte et maths) vers Palatino à la place, via
-\texttt{mathpazo} :
+Roman, fidèles au \texttt{.ott}). Trois options basculent tout le document
+(texte \emph{et} maths) vers une autre police académique à la place —
+chacune vérifiée avec de vraies petites capitales
+(\texttt{\textbackslash textsc\{\}}, \cref{sec:titlepage}) \emph{et} de
+vraies formules mathématiques (intégrales, lettres grecques,
+\texttt{\textbackslash mathbb}, \texttt{\textbackslash mathcal}) avant
+d'être ajoutées ici :
 
 \begin{demo}
 \begin{lstlisting}[style=latexcode]
 \documentclass[palatino]{enslyonreview}
-
-% Se combine avec un theme de couleur :
-\documentclass[blue, palatino]{enslyonreview}
 \end{lstlisting}
 \tcblower
-{\footnotesize Les deux polices ont un vrai jeu de petites capitales
-(\texttt{\textbackslash textsc\{\}}, \cref{sec:titlepage}) — cette option
-existe surtout comme filet de sécurité si \texttt{newtx} rend mal sur une
-installation \LaTeX{} donnée, sans avoir à toucher au fichier
-\texttt{.cls}.\\[6pt]
-Rien d'autre dans la classe ne dépend de la police active : couleurs,
-mise en page, bibliographie fonctionnent à l'identique dans les deux cas.}
+{\footnotesize\infont{ppl}{\textbf{Palatino}, via \texttt{mathpazo} — un
+classique au tracé plus rond que Times.}}
 \end{demo}
+
+\begin{demo}
+\begin{lstlisting}[style=latexcode]
+\documentclass[xcharter]{enslyonreview}
+\end{lstlisting}
+\tcblower
+{\footnotesize\infont{XCharter-TLF}{\textbf{Charter}, via
+\texttt{xcharter} — un book-serif très lisible, proche en esprit de
+Times mais dessiné pour l'écran/PDF.}}
+\end{demo}
+
+\begin{demo}
+\begin{lstlisting}[style=latexcode]
+\documentclass[stix]{enslyonreview}
+\end{lstlisting}
+\tcblower
+{\footnotesize\infont{stix2}{\textbf{STIX Two}, via \texttt{stix2} —
+dessinée par le consortium STIX (AMS, APS, Elsevier, IEEE...)
+spécifiquement pour l'édition scientifique ; son italique mathématique a
+un tracé nettement différent des trois autres, par choix de conception
+des créateurs de la police, pas par défaut d'affichage.}}
+\end{demo}
+
+Se combinent avec un thème de couleur, par ex.
+\texttt{\textbackslash documentclass[blue, stix]\{enslyonreview\}}.
+Rien d'autre dans la classe ne dépend de la police active : couleurs, mise
+en page, bibliographie fonctionnent à l'identique dans les quatre cas.
+
+\begin{astuce}
+Une quatrième police (Libertinus) a été testée et écartée~: son
+\texttt{\textbackslash mathcal} ne s'affichait pas correctement avec le
+compagnon mathématique T1/pdf\LaTeX{} disponible au moment des tests.
+Les trois options ci-dessus sont les seules retenues, précisément parce
+qu'elles ont toutes réussi cette vérification.
+\end{astuce}
 
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Structure du document}
@@ -580,7 +649,7 @@ en mode \texttt{twocolumn}, simplement rendu utilisable en bas de colonne
 (pas seulement en haut) par les packages \texttt{float} et
 \texttt{stfloats} chargés en interne par la classe.
 
-\newpage
+%\newpage
 
 \subsection{Insérer une figure}
 
@@ -596,7 +665,7 @@ en mode \texttt{twocolumn}, simplement rendu utilisable en bas de colonne
 \end{figure*}
 \end{lstlisting}
 \tcblower
-\simfigbox[figures/monimage.pdf]{Titre court en gras. Le reste de la
+\simfigbox[figures/monimage.pdf]{\textbf{Titre court en gras.} Le reste de la
 légende, en texte normal — auto-suffisante.}
 \end{demo}
 

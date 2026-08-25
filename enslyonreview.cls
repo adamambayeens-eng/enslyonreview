@@ -1,6 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %  enslyonreview.cls  —  Bibliographic review class for ENS de Lyon Biosciences
-%  Version 1.0  (2026-08-18)
+%  Version 1.0  (2026-08-24)
 %
 %  Copyright (C) 2026  Adama Mbaye
 %  SPDX-License-Identifier: LPPL-1.3c
@@ -28,13 +28,15 @@
 %    \documentclass{enslyonreview}                % official theme (default)
 %    \documentclass[blue]{enslyonreview}           % named theme
 %    \documentclass[palatino]{enslyonreview}       % Palatino instead of newtx
+%    \documentclass[xcharter]{enslyonreview}       % Charter instead of newtx
+%    \documentclass[stix]{enslyonreview}           % STIX Two instead of newtx
 %
 %  Available themes (23): see README.md — same palette as enslyonstage,
 %  plus "orangeens" for the ENS de Lyon institutional orange.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{enslyonreview}[2026/08/18 v1.0 ENS de Lyon Biosciences Bibliographic Review]
+\ProvidesClass{enslyonreview}[2026/08/24 v1.0 ENS de Lyon Biosciences Bibliographic Review]
 
 
 %===============================================================================
@@ -85,12 +87,27 @@
 
 % --- Font option --------------------------------------------------------
 % Default body font is newtx (Times New Roman metrics, matching the .ott).
-% "palatino" switches the whole document (text + math) to Palatino instead,
-% via mathpazo — an escape hatch in case newtx's small-caps shape (used for
-% author surnames, section 6) ever renders badly on a given TeX
-% installation, without anyone having to touch the class itself.
+% Three alternatives switch the whole document (text + math, including
+% small caps for author surnames, section 6) to a different, still
+% properly math-equipped academic serif — an escape hatch in case newtx
+% ever renders badly on a given TeX installation, or simply a matter of
+% taste, without anyone having to touch the class itself. All three were
+% verified (text + \textsc{} small caps + real math: integrals, greek,
+% \mathbb, \mathcal) before being added here; a fourth candidate
+% (Libertinus) was tried and dropped — its \mathcal glyph came up blank
+% with the T1/pdfLaTeX math companion available at the time of writing.
+%   palatino  — mathpazo (Palatino)
+%   xcharter  — xcharter (Charter, a clean, very legible book serif)
+%   stix      — stix2 (STIX Two, designed by/for the STIX Fonts
+%               consortium of AMS/APS/Elsevier/IEEE/etc. specifically for
+%               scientific publishing — its math italic looks noticeably
+%               different from the other options, by design)
 \newif\if@ENSpazofont
+\newif\if@ENSxcharterfont
+\newif\if@ENSstixfont
 \DeclareOption{palatino}{\@ENSpazofonttrue}
+\DeclareOption{xcharter}{\@ENSxcharterfonttrue}
+\DeclareOption{stix}    {\@ENSstixfonttrue}
 
 % Anything that isn't a theme/font name (10pt, twoside, ...) is simply
 % forwarded to the base article class instead of raising an "unused
@@ -147,15 +164,19 @@
 % newtx reproduces real Times New Roman metrics far more closely than the
 % older mathptmx (URW Nimbus Roman): matches the .ott's declared font and
 % keeps line/page breaks closer to the reference PDF at the same point
-% size. "palatino" class option (section 1) swaps it for mathpazo instead
-% — same T1/small-caps support, different look, nothing else in the class
-% depends on which of the two is active.
+% size. The three class options from section 1 swap it for a different
+% academic serif instead — same T1/small-caps support in all four, nothing
+% else in the class depends on which one is active.
 \if@ENSpazofont
   \RequirePackage{mathpazo}
+\else\if@ENSxcharterfont
+  \RequirePackage{xcharter}
+\else\if@ENSstixfont
+  \RequirePackage{stix2}
 \else
   \RequirePackage{newtxtext}
   \RequirePackage{newtxmath}
-\fi
+\fi\fi\fi
 % Helvetica — the standard PostScript stand-in for Arial under pdfLaTeX
 % (no Arial itself without fontspec+XeLaTeX/LuaLaTeX). \sffamily switches
 % to it; only the header/footer bars use it, body text stays newtx Times.
