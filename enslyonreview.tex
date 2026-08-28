@@ -253,7 +253,7 @@ tapé à la main).
 \textbf{Fichier} & \textbf{Rôle} \\
 \midrule
 \texttt{enslyonreview.cls} & La classe elle-même \\
-\texttt{enslyonreview.dbx} & Champs bibliographiques personnalisés (pmid, pmcid...) \\
+\texttt{enslyonreview.dbx} & Champs bibliographiques personnalisés (pmid, pmcid\ldots) \\
 \texttt{enslyonreview-gabarit.tex} & Modèle vierge — à copier pour démarrer \\
 \texttt{references.bib} & Base bibliographique vierge, pour le gabarit \\
 \texttt{enslyonreview-exemple.tex} & Exemple entièrement rédigé \\
@@ -341,7 +341,7 @@ Point de départ concret — le squelette minimal d'un document
 \maketitle
 
 \section{Introduction}
-Votre texte, avec des citations \cite{maCle2024}...
+Votre texte, avec des citations \cite{maCle2024}\ldots
 
 \printbibliography[title=References]
 \end{document}
@@ -416,13 +416,13 @@ page 1.}
 \begin{lstlisting}[style=latexcode]
 \reviewkeywords{Antiviral, disease, innate immunity}
 
-\reviewabstract{Antiviral factors from the cell autonomous innate immunity are essential cellular proteins...}
+\reviewabstract{Antiviral factors from the cell autonomous innate immunity are essential cellular proteins\ldots}
 \end{lstlisting}
 \tcblower
 \simabstract{Keywords: Antiviral, disease, innate immunity}
 \vspace{4pt}
 \simabstract{Antiviral factors from the cell autonomous innate
-immunity are essential cellular proteins...}
+immunity are essential cellular proteins\ldots}
 {\footnotesize\itshape Chacun dans son propre encadré grisé, l'un sous
 l'autre.}
 \end{demo}
@@ -528,7 +528,7 @@ Times mais dessiné pour l'écran/PDF.}}
 \end{lstlisting}
 \tcblower
 {\footnotesize\infont{stix2}{\textbf{STIX Two}, via \texttt{stix2} —
-dessinée par le consortium STIX (AMS, APS, Elsevier, IEEE...)
+dessinée par le consortium STIX (AMS, APS, Elsevier, IEEE\ldots)
 spécifiquement pour l'édition scientifique ; son italique mathématique a
 un tracé nettement différent des trois autres, par choix de conception
 des créateurs de la police, pas par défaut d'affichage.}}
@@ -725,7 +725,7 @@ tableau ou une box, dans le style ``\textsuperscript{a} ND: not done.'' :
 \tcblower
 {\footnotesize\textsuperscript{a}\,Not done.}\\[6pt]
 {\footnotesize\itshape Plusieurs \texttt{\textbackslash reviewnote} à la
-suite empilent plusieurs notes lettrées (a, b, c...).}
+suite empilent plusieurs notes lettrées (a, b, c\ldots).}
 \end{demo}
 
 % ═══════════════════════════════════════════════════════════════════════════
@@ -770,7 +770,7 @@ tableau — voir le squelette générique ci-dessous :
 
 \begin{lstlisting}[style=latexcode]
 \begin{reviewbox}[!ht]
-  \caption{\textbf{Titre de la box.} Description...}
+  \caption{\textbf{Titre de la box.} Description\ldots}
   \label{box:exemple}
   Contenu de la box -- texte, figures et tableaux sont tous autorises ici.
 \end{reviewbox}
