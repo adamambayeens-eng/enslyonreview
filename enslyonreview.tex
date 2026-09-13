@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  enslyonreview.tex — Guide d'utilisation de la classe enslyonreview v1
+%  enslyonreview.tex — Guide d'utilisation de la classe enslyonreview v1.1
 %
 %  Compilez avec : pdflatex enslyonreview → biber enslyonreview → pdflatex ×2
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -20,6 +20,17 @@
 \usepackage{csquotes}
 \usepackage{newtxtext}
 \usepackage{newtxmath}
+
+% siunitx + mhchem — loaded here (not just described) so the demo in
+% "Unités et formules chimiques" actually executes \qty/\unit/\ce, rather
+% than showing hand-typed fake output next to the code.
+\usepackage{siunitx}
+\usepackage[version=4]{mhchem}
+% Molar ("M", mol/L) isn't a real SI unit, so siunitx v3 doesn't know it
+% out of the box — \DeclareSIUnit is the documented, non-hacky way to add
+% it (rather than hand-rolling a \newcommand), exactly as recommended for
+% this kind of unit.
+\DeclareSIUnit{\Molar}{M}
 
 % ── Géométrie ──────────────────────────────────────────────────────────────
 \usepackage[margin=25mm, headheight=15pt]{geometry}
@@ -165,7 +176,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ENSorange} Guide \texttt{enslyonreview} v1}
+\fancyhead[L]{\small\sffamily\color{ENSorange} Guide \texttt{enslyonreview} v1.1}
 \fancyhead[R]{\small\sffamily\leftmark}
 \fancyfoot[C]{\small\sffamily\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -198,7 +209,7 @@
 {\large (format Current Opinion)}\\[2cm]
 
 \colorbox{ENSmeta}{\parbox{0.7\linewidth}{\centering\vspace{4pt}
-  \textbf{Guide d'utilisation} — version 1.0 (août 2026)\\
+  \textbf{Guide d'utilisation} — version 1.1 (septembre 2026)\\
   École Normale Supérieure de Lyon — Département de Biologie\\
   UE Analyse bibliographique M2 Biosciences\vspace{4pt}}}
 
@@ -253,7 +264,7 @@ tapé à la main).
 \textbf{Fichier} & \textbf{Rôle} \\
 \midrule
 \texttt{enslyonreview.cls} & La classe elle-même \\
-\texttt{enslyonreview.dbx} & Champs bibliographiques personnalisés (pmid, pmcid...) \\
+\texttt{enslyonreview.dbx} & Champs bibliographiques personnalisés (pmid, pmcid\ldots) \\
 \texttt{enslyonreview-gabarit.tex} & Modèle vierge — à copier pour démarrer \\
 \texttt{references.bib} & Base bibliographique vierge, pour le gabarit \\
 \texttt{enslyonreview-exemple.tex} & Exemple entièrement rédigé \\
@@ -341,7 +352,7 @@ Point de départ concret — le squelette minimal d'un document
 \maketitle
 
 \section{Introduction}
-Votre texte, avec des citations \cite{maCle2024}...
+Votre texte, avec des citations \cite{maCle2024}\ldots
 
 \printbibliography[title=References]
 \end{document}
@@ -371,6 +382,8 @@ immunity and disease}\\[6pt]
 {\footnotesize\itshape Le titre complet s'affiche en haut de la page 1 ;
 le titre court apparaît dans le bandeau d'en-tête de chaque page.}
 \end{demo}
+
+\newpage
 
 \subsection{\texttt{\textbackslash reviewauthor\{\}}, \textbackslash reviewaffiliation\{\} et \textbackslash reviewdate\{\}}
 
@@ -416,16 +429,18 @@ page 1.}
 \begin{lstlisting}[style=latexcode]
 \reviewkeywords{Antiviral, disease, innate immunity}
 
-\reviewabstract{Antiviral factors from the cell autonomous innate immunity are essential cellular proteins...}
+\reviewabstract{Antiviral factors from the cell autonomous innate immunity are essential cellular proteins\ldots}
 \end{lstlisting}
 \tcblower
 \simabstract{Keywords: Antiviral, disease, innate immunity}
 \vspace{4pt}
 \simabstract{Antiviral factors from the cell autonomous innate
-immunity are essential cellular proteins...}
+immunity are essential cellular proteins\ldots}
 {\footnotesize\itshape Chacun dans son propre encadré grisé, l'un sous
 l'autre.}
 \end{demo}
+
+\newpage
 
 \subsection{Résultat~: rendu réel de la page 1}
 
@@ -528,7 +543,7 @@ Times mais dessiné pour l'écran/PDF.}}
 \end{lstlisting}
 \tcblower
 {\footnotesize\infont{stix2}{\textbf{STIX Two}, via \texttt{stix2} —
-dessinée par le consortium STIX (AMS, APS, Elsevier, IEEE...)
+dessinée par le consortium STIX (AMS, APS, Elsevier, IEEE\ldots)
 spécifiquement pour l'édition scientifique ; son italique mathématique a
 un tracé nettement différent des trois autres, par choix de conception
 des créateurs de la police, pas par défaut d'affichage.}}
@@ -636,6 +651,8 @@ d'\texttt{enumitem}. Pratique pour un glossaire de définitions, en
 particulier dans une box de début de revue (\cref{sec:box}).}
 \end{demo}
 
+\newpage
+
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Figures et tableaux}
 \label{sec:figtab}
@@ -725,7 +742,7 @@ tableau ou une box, dans le style ``\textsuperscript{a} ND: not done.'' :
 \tcblower
 {\footnotesize\textsuperscript{a}\,Not done.}\\[6pt]
 {\footnotesize\itshape Plusieurs \texttt{\textbackslash reviewnote} à la
-suite empilent plusieurs notes lettrées (a, b, c...).}
+suite empilent plusieurs notes lettrées (a, b, c\ldots).}
 \end{demo}
 
 % ═══════════════════════════════════════════════════════════════════════════
@@ -770,7 +787,7 @@ tableau — voir le squelette générique ci-dessous :
 
 \begin{lstlisting}[style=latexcode]
 \begin{reviewbox}[!ht]
-  \caption{\textbf{Titre de la box.} Description...}
+  \caption{\textbf{Titre de la box.} Description\ldots}
   \label{box:exemple}
   Contenu de la box -- texte, figures et tableaux sont tous autorises ici.
 \end{reviewbox}
@@ -812,7 +829,7 @@ chaque compilation. Le format de sortie reproduit celui du style Zotero
 ...restriction factors inhibit the viral cycle \cite{smith2020,doe2021}...
 \end{lstlisting}
 \tcblower
-...restriction factors inhibit the viral cycle \simcite{1,2}...\\[8pt]
+\ldots restriction factors inhibit the viral cycle \simcite{1,2}\ldots\\[8pt]
 {\footnotesize\itshape Les numéros sont attribués dans l'ordre de première
 citation, et les suites consécutives se compressent automatiquement en
 ``[8-10]''.}
@@ -871,7 +888,7 @@ main si vous voulez les voir apparaître entre crochets après le DOI.
 
 Sans l'option \texttt{title=}, le titre par défaut est ``References and
 recommended reading'' (celui suggéré par le \texttt{.ott}) ; la légende
-``Papers of particular interest have been highlighted as: • ... •• ...''
+``Papers of particular interest have been highlighted as: • \ldots{} •• \ldots{}''
 s'ajoute automatiquement au-dessus de la liste — désactivable avec
 \verb|\noreflegend| dans le préambule.
 
@@ -1048,21 +1065,34 @@ suffisent.
 
 \begin{demo}
 \begin{lstlisting}[style=latexcode]
-Concentration : \SI{5}{\milli\Molar}
-Duree : \SI{48}{\hour}
+Concentration : \qty{5}{\milli\Molar}
+Duree : \qty{48}{\hour}
 Reaction : \ce{ATP -> ADP + Pi}
+Nombre : \num{66777000} species
 \end{lstlisting}
 \tcblower
-Concentration : 5\,mM\\
-Durée : 48\,h\\
-Réaction : ATP $\to$ ADP + P\textsubscript{i}\\[8pt]
-{\footnotesize\itshape \texttt{\textbackslash SI\{valeur\}\{unité\}},
-\texttt{\textbackslash si\{unité\}} (unité seule), \texttt{\textbackslash
+Concentration : \qty{5}{\milli\Molar}\\
+Durée : \qty{48}{\hour}\\
+Réaction : \ce{ATP -> ADP + Pi}\\
+Nombre : \num{66777000} species\\[8pt]
+{\footnotesize\itshape \texttt{\textbackslash qty\{valeur\}\{unité\}},
+\texttt{\textbackslash unit\{unité\}} (unité seule), \texttt{\textbackslash
 num\{\}} (grands nombres/notation scientifique) et \texttt{\textbackslash
 ce\{\}} (formules chimiques, exposants/indices automatiques) — voir la
 documentation de \texttt{siunitx} et \texttt{mhchem} pour l'éventail
 complet.}
 \end{demo}
+
+\begin{astuce}
+Une unité qui n'appartient pas au Système International mais reste
+d'usage courant (comme le molaire, \texttt{M}) se déclare proprement avec
+\texttt{\textbackslash DeclareSIUnit}, plutôt qu'en bricolant un
+\texttt{\textbackslash newcommand} à la main :
+
+\begin{lstlisting}[style=latexcode]
+\DeclareSIUnit{\Molar}{M}
+\end{lstlisting}
+\end{astuce}
 
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Compilation}
@@ -1083,6 +1113,8 @@ Le second passage pdf\LaTeX{} résout les références croisées et le
 comptage de pages ; le troisième stabilise les numéros de citation. Sur
 Overleaf~: Menu~$\to$~Compiler~$\to$~pdf\LaTeX{}, et
 Menu~$\to$~Bibliography~$\to$~biber.
+
+\newpage
 
 % ═══════════════════════════════════════════════════════════════════════════
 \section{Questions fréquentes}

@@ -1,6 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %  enslyonreview.cls  —  Bibliographic review class for ENS de Lyon Biosciences
-%  Version 1.0  (2026-08-24)
+%  Version 1.1  (2026-09-10)
 %
 %  Copyright (C) 2026  Adama Mbaye
 %  SPDX-License-Identifier: LPPL-1.3c
@@ -36,7 +36,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{enslyonreview}[2026/08/24 v1.0 ENS de Lyon Biosciences Bibliographic Review]
+\ProvidesClass{enslyonreview}[2026/09/10 v1.1 ENS de Lyon Biosciences Bibliographic Review]
 
 
 %===============================================================================

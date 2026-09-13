@@ -1,6 +1,6 @@
 # ENSLyonReview — LaTeX class for the ENS de Lyon M2 Biosciences bibliographic review
 
-**Version 1.0** \| **License: LPPL 1.3c** \| **Author: Adama Mbaye**
+**Version 1.1** \| **License: LPPL 1.3c** \| **Author: Adama Mbaye**
 
 A LaTeX2e class for the "Analyse bibliographique" review of the M2 Biosciences Master at ENS de Lyon (tracks: Biosciences, Biosciences-Santé, Biosciences et modélisation des systèmes complexes), in the Current Opinion journal format. Sibling package to [`enslyonstage`](https://ctan.org/pkg/enslyonstage) (M1/M2 internship reports).
 
