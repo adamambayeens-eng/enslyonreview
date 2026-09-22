@@ -1,81 +1,94 @@
-# ENSLyonReview — LaTeX class for the ENS de Lyon M2 Biosciences bibliographic review
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21944388.svg)](https://doi.org/10.5281/zenodo.21944388)
 
-**Version 1.1** \| **License: LPPL 1.3c** \| **Author: Adama Mbaye**
+# FASHION: fritillary checkerboard patterning model
 
-A LaTeX2e class for the "Analyse bibliographique" review of the M2 Biosciences Master at ENS de Lyon (tracks: Biosciences, Biosciences-Santé, Biosciences et modélisation des systèmes complexes), in the Current Opinion journal format. Sibling package to [`enslyonstage`](https://ctan.org/pkg/enslyonstage) (M1/M2 internship reports).
+Simulation code accompanying the manuscript *"Tricking Turing: How to Build a Geometric Checkerboard on Living Tissue"* (J. Primel, P. Lefebvre, A. Mbaye -- Master de Biologie, ENS de Lyon, Zenodo, <https://doi.org/10.5281/zenodo.21997412>), currently in preparation. The model is described there as **FASHION** (Feedback-driven Anisotropic Self-organized Heterogeneity In Oriented Networks): a three-phase biophysical model for the violet/white checkerboard pattern of the snake's head fritillary (*Fritillaria meleagris*).
 
-It reproduces, in LaTeX, the reference LibreOffice template `review_M2.ott` supplied by F. Roudier (UE coordinator): title block, two-column body, running header/footer, figure/table/box, and an annotated reference list.
+This repository contains three self-contained, runnable scripts intended for direct classroom reuse (fast, small domain, 7 veins), plus two "large-domain" variants (15 veins) used to generate the quantitative statistics reported in the paper. Every script runs on its own, from a fresh Python environment, with no other files or prior steps required.
 
-See `enslyonreview.pdf` (the full user guide — compiled from `enslyonreview.tex`, French) for detailed usage.
+## Contents
 
-## Usage
+### The three fast scripts (7 veins, minutes to run)
 
-``` latex
-\documentclass{enslyonreview}                % official theme (default)
-\documentclass[blue]{enslyonreview}          % named colour theme
-\documentclass[palatino]{enslyonreview}      % Palatino instead of newtx (Times)
-\documentclass[xcharter]{enslyonreview}      % Charter instead of newtx (Times)
-\documentclass[stix]{enslyonreview}          % STIX Two instead of newtx (Times)
+- **`turing_pattern_vein_free.py`** -- classical Gray-Scott Turing-pattern simulator (vein-free). Shows what the reaction-diffusion pattern looks like on a free, uncompartmentalized domain -- the control case against which the vein-driven model is compared.
+
+- **`fashion_model.py`** -- the full three-phase FASHION model: Turing reaction-diffusion (phase A) constrained by veins, anisotropic colorant diffusion (phase B), and a bistable Hill-function pigment response (phase C). Produces the static 3x2 summary figure (2D pattern
+
+  - 3D concentration surface for each phase).
+
+- **`fashion_model_animation.py`** -- animates the same three-phase process frame by frame (Gray-Scott simulation, a 3D "cutting-plane" transition showing the activation threshold, colorant diffusion, and the Hill bistability interpolation), and encodes it as an .mp4.
+
+### Large-domain variants (15 veins, tens of minutes to run)
+
+- **`turing_pattern_vein_free_extended.py`** -- same vein-free control as `turing_pattern_vein_free.py`, on the larger 15-vein domain.
+
+- **`fashion_model_extended.py`** -- same FASHION model as `fashion_model.py`, on the larger 15-vein domain used for the paper's quantitative Square Index / Checkerboard Score statistics. Its docstring documents, in detail, every parameter that had to be re-tuned to scale the model up from 7 to 15 veins (seeding, per-compartment source threshold, vein strength, colorant anisotropy) and why -- worth reading even if you only run the fast version.
+
+These two are **not** meant for live classroom use -- see measured runtimes below. They're included for full transparency and reproducibility of the paper's quantitative results, not for teaching.
+
+## Dependencies
+
+Core requirement: **NumPy + Matplotlib only** (pure NumPy, no SciPy dependency in any of these five scripts).
+
+- `numpy`
+- `matplotlib` (3D surface plots use `mpl_toolkits.mplot3d`, bundled with Matplotlib)
+- `numba` (**optional**) -- relevant only to `fashion_model.py`, `fashion_model_extended.py`, and `fashion_model_animation.py`, which try to import it and fall back to plain NumPy if it isn't installed. Of these three, only `fashion_model_animation.py` actually applies `@njit` to accelerate its Gray-Scott loop; in the other two the import is present but unused, so installing Numba has no effect on them. `turing_pattern_vein_free.py` and `turing_pattern_vein_free_extended.py` don't reference Numba at all -- plain NumPy only.
+- **`ffmpeg`** (system binary, not a Python package) -- required only by `fashion_model_animation.py`, via Matplotlib's `FFMpegWriter`. Must be on `PATH`. Not needed by the other four scripts.
+
+Install with:
+
+``` bash
+pip install -r requirements.txt
 ```
 
-Start from `enslyonreview-gabarit.tex`. See `enslyonreview-exemple.tex` for a fully worked example exercising every feature (figure, table, box, list, annotated references). It reproduces, in full and verbatim (text, figures, table, all 50 references), "Antiviral restriction factors in immunity and disease" by Erika Larrahondo Rodríguez (M2 Review, Dec 2024) — the finished-document example F. Roudier already circulates alongside `review_M2.ott` — so the class can be checked page-for-page against a real, previously produced review. Authorship stays attributed to her in the title block; she has agreed to her work being distributed as this package's worked example.
+## Running
 
-## Compilation
+Each script is standalone:
 
-Requires **pdfLaTeX + biber** (citations are real biblatex `\cite`s, not typed bracket numbers):
-
-```         
-pdflatex enslyonreview-gabarit
-biber    enslyonreview-gabarit
-pdflatex enslyonreview-gabarit
-pdflatex enslyonreview-gabarit
+``` bash
+python turing_pattern_vein_free.py
+python fashion_model.py
+python fashion_model_animation.py
+python turing_pattern_vein_free_extended.py   # ~30 min
+python fashion_model_extended.py              # ~27 min
 ```
 
-On Overleaf: set the compiler to `pdfLaTeX` and the bibliography tool to `biber` (Menu → Compiler / Bibliography).
+All five generate their own initial conditions and run their own simulation from scratch -- there is no shared input data. Each writes its outputs (pattern matrices as `.npy`/`.csv`, and for `fashion_model_animation.py`, the `.mp4`) next to itself, and the four non-animation scripts also display the summary figure on screen (`plt.show()`) unless a non-interactive Matplotlib backend is forced, e.g. `MPLBACKEND=Agg`.
 
-## Writing your reference list
+## Measured runtimes
 
-References live in a `.bib` file (`references.bib` for the gabarit, `enslyonreview-exemple.bib` for the worked example — see that file's header comment for the exact field conventions: how to write author initials, and the custom `pmid`/`pmcid` fields). Cite with `\cite{key}` anywhere in the text — numbers are assigned automatically in first-appearance order and compress into ranges like `[8-10]`, exactly like the source `CurrentOpinion_w_DOI_PMID_PMCID.csl` Zotero style. Zotero's "Export Items… → BibTeX" gives you a ready-to-use `.bib` directly (hand-add `pmid`/`pmcid` afterwards if you want them shown — Zotero doesn't export those).
+Measured on an ordinary laptop (not a workstation), with Numba installed. The three fast scripts were each timed alone, with no other heavy process competing for CPU; see the note below for the two extended scripts.
 
-End the print call with `\printbibliography[title=References]` (or `title=References and recommended reading` to match the `.ott`'s suggested heading instead — that's the default if you omit `title=`). The "of special/outstanding interest" legend is inserted automatically.
+| Script                                 | Measured runtime |
+|----------------------------------------|------------------|
+| `turing_pattern_vein_free.py`          | \~1.5 min        |
+| `fashion_model.py`                     | \~1.3 min        |
+| `fashion_model_animation.py`           | \~6 min          |
+| `fashion_model_extended.py`            | \~27 min         |
+| `turing_pattern_vein_free_extended.py` | \~30 min         |
 
-### Marking a reference "of special/outstanding interest"
+The three fast scripts comfortably fit inside a single class session, including live re-runs with changed parameters. Without Numba, expect `fashion_model_animation.py` to run slower (its Gray-Scott loop is Numba-accelerated when available); the other four scripts are plain NumPy either way (see Dependencies above).
 
-This is declared from the **.tex file**, not the `.bib` — a plain Zotero export doesn't carry it, and re-exporting later would silently wipe it if it had been hand-added to the `.bib`. Anywhere before `\printbibliography` (conventionally right under `\addbibresource`):
+The two extended scripts were run concurrently with each other, so each figure includes some mutual CPU contention -- running either one alone would likely be a bit faster.
 
-``` latex
-\refspecialinterest{someCiteKey}{Why this paper matters.}      % •  of special interest
-\refoutstandinginterest{otherCiteKey}{Why this one matters more.}  % •• of outstanding interest
-```
+## Data
 
-The bullet + italic annotation is then inserted automatically right under that reference wherever it prints, keyed by citation key — no need to touch the driver or the `.bib` again if you re-export from Zotero.
+Two CSV files provide the raw, per-patch measurements underlying the paper's quantitative results. Both use a rotated minimum-area bounding box (any orientation, not just axis-aligned) for every patch, and report the **Square Index (SI)**:
 
-Refer to a figure, table or box with `\cref{label}` / `\Cref{label}` (capitalised at the start of a sentence) instead of typing "Fig. 1" or "Table 1" by hand — it stays correct if you reorder things, and it's a clickable link. Use `\crefcolor{label}` / `\Crefcolor{label}` instead for the same reference in bold, theme-coloured text (matching the citation brackets' styling).
+SI = (patch area / bounding-box area) x (min(width, height) / max(width, height)), expressed as a percentage. SI = 100% for a perfect square, ~78.5% for a circle, ~50% for a 1:2 elongated shape.
 
-## Files
+- **`fritillaria_biological_measurements.csv`** -- one row per pigmented patch segmented from photographs of real *Fritillaria meleagris* tepals (n = 644 patches across 6 photographs). Columns: source image identifier, patch identifier, area and bounding-box dimensions in both pixels and millimetres (calibrated per image), bounding-box orientation, perimeter, aspect ratio, circularity, roundness, solidity, centroid position, and Square Index.
 
-| File | Description |
-|----------------------|--------------------------------------------------|
-| `enslyonreview.cls` | The LaTeX class |
-| `enslyonreview.dbx` | Biblatex data-model extension (declares the `pmid`/`pmcid`/`interest`/`interestnote` fields) — required, keep next to the `.cls` |
-| `enslyonreview-gabarit.tex` | Blank review template |
-| `references.bib` | Starter bibliography database for the gabarit |
-| `enslyonreview-exemple.tex` | Fully worked example |
-| `enslyonreview-exemple.bib` | The 50 references cited in the worked example |
-| `enslyonreview.tex` / `.pdf` | Full user guide (French), built from source |
-| `README.md` | This file |
-| `LICENSE` | LPPL 1.3c |
+- **`fashion_simulation_measurements.csv`** -- one row per patch segmented from FASHION model simulations (n = 728 patches). Each row is tagged with the simulation `condition` (with veins / without veins / ideal geometric checkerboard reference) and `phase` (A: Turing reaction-diffusion, B: anisotropic colorant diffusion, C: Hill-function pigment response, or N/A for the ideal checkerboard), plus a `run_id` identifying which simulation run the patch came from. Also included: the same geometric measurements as above, and the simulation parameters used for that condition (Gray-Scott feed/kill rates, activator/inhibitor diffusion coefficients, colorant diffusion coefficients, Hill exponent and affinity constant).
 
-## Colour themes (23)
-
-`orange` (default, official — review_M2.ott's own rust/peach) · `orangeens` (official ENS de Lyon institutional orange, same as enslyonstage's default) · `violet` · `blue` · `red` · `green` · `teal` · `gray` · `navy` · `indigo` · `purple` · `pink` · `crimson` · `amber` · `gold` · `lime` · `forest` · `cyan` · `azure` · `slate` · `brown` · `wine` · `midnight`
-
-## Known limitations
-
-- The header/footer colour bars span the text width, not a full paper-edge bleed (avoids extra image assets — visually equivalent, not pixel-identical to `review_M2.ott`).
-- Clicking the in-PDF link to a `Box` cross-reference may not always jump to the right place in some PDF viewers (cosmetic `hyperref`/custom-float quirk); the printed number and text are always correct.
-- No `biber`/`.bib` file handy? A manual fallback still exists: `\bibref{}{} {}{}{}{}` + `\bibdoi`/`\bibpmid`/`\bibpmcid` inside a `\begin{references}...\end{references}` list, with `\ofspecialinterest{}`/ `\ofoutstandinginterest{}` for annotations. Citations then aren't clickable/auto-numbered, so `\cite` + biblatex is the recommended path.
+Both files use raw, unrounded numeric values, UTF-8 encoding, and an explicit header row -- no aggregated statistics.
 
 ## License
 
-Copyright (C) 2026 Adama Mbaye. Released under the LaTeX Project Public License v1.3c or later. See `LICENSE` or <https://www.latex-project.org/lppl/lppl-1-3c/>
+MIT (see `LICENSE`).
+
+## Citation
+
+If you use this code, please cite:
+
+Primel, J., Lefebvre, P., Mbaye, A. (2026). *Tricking Turing: How to Build a Geometric Checkerboard on Living Tissue [Simulation Code]*. Zenodo. <https://doi.org/10.5281/zenodo.21944387>
